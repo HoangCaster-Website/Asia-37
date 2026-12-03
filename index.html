@@ -16,9 +16,6 @@
 <meta property="og:image:alt" content="Sushi-Auswahl im Asia37">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body id="oben">
@@ -1952,11 +1949,18 @@
         </div>
       </div>
 
-      <div class="map reveal">
-        <iframe
-          title="Karte: Kornblumenweg 2, 26639 Wiesmoor"
-          src="https://maps.google.com/maps?q=Kornblumenweg%202%2C%2026639%20Wiesmoor&amp;hl=de&amp;z=16&amp;output=embed"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="map reveal" id="restaurant-map" role="region" aria-label="Anfahrt" tabindex="-1">
+        <div class="map__placeholder" id="map-placeholder">
+          <h3>Karte zur Anfahrt</h3>
+          <p>Die eingebettete Karte von Google Maps wird erst mit Ihrer Zustimmung geladen.</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-cookie-settings hidden>Cookie-Einstellungen</button>
+        </div>
+        <template id="map-embed">
+          <iframe
+            title="Karte: Kornblumenweg 2, 26639 Wiesmoor"
+            src="https://maps.google.com/maps?q=Kornblumenweg%202%2C%2026639%20Wiesmoor&amp;hl=de&amp;z=16&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+        </template>
       </div>
     </div>
   </section>
@@ -2023,10 +2027,28 @@
 
     <div class="footer__bottom">
       <span>© <span id="year">2026</span> Asia37</span>
+      <nav class="footer__legal" aria-label="Rechtliche Informationen">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <button id="cookie-einstellungen" type="button" data-cookie-settings hidden>Cookie-Einstellungen</button>
+      </nav>
       <span>Änderungen und Druckfehler vorbehalten.</span>
     </div>
   </div>
 </footer>
+
+<section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+  <h2 id="cookie-title" tabindex="-1">Cookies und externe Inhalte</h2>
+  <p>Wir speichern Ihre Auswahl in diesem Browser. Wenn Sie Google Maps erlauben, laden wir die Karte von Google. Dabei können Daten wie Ihre IP-Adresse an Google übertragen und Cookies verwendet werden.</p>
+  <nav class="cookie-banner__links" aria-label="Rechtliche Informationen zur Einwilligung">
+    <a href="datenschutz.html#google-maps">Datenschutz</a>
+    <a href="impressum.html">Impressum</a>
+  </nav>
+  <div class="cookie-banner__actions">
+    <button class="btn btn--ghost" type="button" data-consent="necessary">Nur notwendige</button>
+    <button class="btn btn--ghost" type="button" data-consent="maps">Google Maps erlauben</button>
+  </div>
+</section>
 
 <script type="application/ld+json">
 {
@@ -2092,5 +2114,6 @@
 <script src="assets/requests.js" defer></script>
 <script src="assets/menu.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
