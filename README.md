@@ -10,7 +10,7 @@ Im Projektordner `python3 -m http.server 8000` ausführen und [localhost:8000](h
 
 Die Rubriken und Einträge stehen in `#menu-body` im Abschnitt `#karte` von `index.html`. Die Suche liest Namen, Nummern, Beschreibungen und Varianten aus dem HTML. Adresse, Öffnungszeiten, Telefonnummern und Buffetpreise stammen aus der Word-Vorlage. Die Formulare bereiten Bestellungen und Reservierungen für den Anruf im Restaurant vor.
 
-Getränke und Desserts stammen aus der Word-Vorlage. Die 38 herzhaften Gerichte, Varianten und die dazugehörige Legende stammen aus der gelieferten PDF-Speisekarte. Sushi ist als Wochenendbuffet aufgeführt. Für Nr. 702 (Remy Martin Cognac, 0,04 l) steht in der Word-Vorlage „550€“. Bis zur Klärung steht auf der Website „Preis bitte erfragen“.
+Gerichte, Sushi à la carte, Varianten, Preise und Kennzeichnungen wurden mit dem Flyer „Asia 37 Flyer 580x210 bleed 3mm.pdf“ abgeglichen. Die Getränke- und Dessertkarte stammt aus der Word-Vorlage. Für die im Flyer genannten Getränke gelten dessen Angaben zu Zusatzstoffen. Für Nr. 702 (Remy Martin Cognac, 0,04 l) steht in der Word-Vorlage „550€“. Bis zur Klärung steht auf der Website „Preis bitte erfragen“.
 
 ## Bildnachweise
 

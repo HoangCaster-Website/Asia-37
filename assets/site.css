@@ -523,7 +523,7 @@ a { color: inherit; }
 
 .dish {
   position: relative; overflow: hidden;
-  display: grid; grid-template-columns: auto 1fr; gap: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
   padding: 18px; border-radius: var(--r);
   background: var(--card); background-color: var(--ink-2);
   border: 1px solid var(--line-soft);
