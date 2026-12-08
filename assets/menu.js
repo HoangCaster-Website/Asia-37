@@ -188,6 +188,8 @@
 
     for (const { dishes } of groups) {
       for (const { dish } of dishes) {
+        if (dish.hasAttribute('data-dine-in-only')) continue;
+
         const shared = document.getElementById(dish.dataset.pricedBy || '');
         const prices = Array.from(dish.querySelectorAll('.opts [data-price]'));
         const price = (shared || dish).querySelector('.dish__price[data-price]');
