@@ -252,6 +252,19 @@ a { color: inherit; }
 .burger[aria-expanded='true'] span { opacity: 0; }
 .burger[aria-expanded='true']::after { transform: translateY(-6px) rotate(-45deg); }
 
+.restaurant-notice {
+  background: var(--gold-soft);
+  color: var(--ink);
+  padding-block: 12px;
+}
+.restaurant-notice__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 28px;
+}
+.restaurant-notice p { margin: 0; font-size: 14px; }
+
 /* ---------------------------------------------------------- Hero */
 .hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 78% 0%, #355746 0%, #1c3329 42%, var(--ink) 100%); }
 /* Warmer Lichtkegel oben rechts – setzt die Bildgruppe in Szene. */

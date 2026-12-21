@@ -18,6 +18,8 @@
   const cartShortcut = document.getElementById('cart-shortcut');
   const cartShortcutSummary = document.getElementById('cart-shortcut-summary');
   const orderButton = orderForm.querySelector('button[type="submit"]');
+  const orderWhatsApp = document.getElementById('order-whatsapp');
+  const orderWhatsAppDraft = document.getElementById('order-whatsapp-draft');
   let orderFormVisible = false;
 
   function berlinNow() {
@@ -32,6 +34,7 @@
   function clearDraft(form) {
     form.querySelector('.request-result').hidden = true;
     form.querySelector('[data-request-summary]').textContent = '';
+    if (form === orderForm) orderWhatsAppDraft.removeAttribute('href');
   }
 
   function render() {
@@ -150,7 +153,13 @@
         error.textContent = 'Bitte wählen Sie zuerst ein Gericht aus.';
         return;
       }
-      form.querySelector('[data-request-summary]').textContent = summary(form, details);
+      const draft = summary(form, details);
+      form.querySelector('[data-request-summary]').textContent = draft;
+      if (form === orderForm) {
+        const chat = new URL(orderWhatsApp.href);
+        chat.searchParams.set('text', `Hallo Asia37, ich möchte zur Abholung bestellen.\n\n${draft}`);
+        orderWhatsAppDraft.href = chat.href;
+      }
       result.hidden = false;
       form.querySelector('[data-request-status]').focus();
     });
