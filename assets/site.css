@@ -979,6 +979,10 @@ html:not(.js) .menu-tools { position: static; }
 .dish__price--on-request { white-space: normal; text-align: right; }
 .request-result { display: grid; gap: 12px; }
 .request-summary { white-space: pre-line; overflow-wrap: anywhere; }
+.order-whatsapp-app { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .order-whatsapp-app { display: inline-flex; }
+}
 .paylinks a { color: var(--paper-ink); font-size: 12px; font-weight: 600; text-decoration: none; }
 .paylinks a:hover { text-decoration: underline; }
 

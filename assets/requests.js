@@ -20,6 +20,7 @@
   const orderButton = orderForm.querySelector('button[type="submit"]');
   const orderWhatsApp = document.getElementById('order-whatsapp');
   const orderWhatsAppDraft = document.getElementById('order-whatsapp-draft');
+  const orderWhatsAppApp = document.getElementById('order-whatsapp-app');
   let orderFormVisible = false;
 
   function berlinNow() {
@@ -34,7 +35,10 @@
   function clearDraft(form) {
     form.querySelector('.request-result').hidden = true;
     form.querySelector('[data-request-summary]').textContent = '';
-    if (form === orderForm) orderWhatsAppDraft.removeAttribute('href');
+    if (form === orderForm) {
+      orderWhatsAppDraft.removeAttribute('href');
+      orderWhatsAppApp.removeAttribute('href');
+    }
   }
 
   function render() {
@@ -159,6 +163,9 @@
         const chat = new URL(orderWhatsApp.href);
         chat.searchParams.set('text', `Hallo Asia37, ich möchte zur Abholung bestellen.\n\n${draft}`);
         orderWhatsAppDraft.href = chat.href;
+        const phone = chat.pathname.slice(1);
+        const message = chat.searchParams.toString().replace(/\+/g, '%20');
+        orderWhatsAppApp.href = `whatsapp://send?phone=${phone}&${message}`;
       }
       result.hidden = false;
       form.querySelector('[data-request-status]').focus();
