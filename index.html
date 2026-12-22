@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Sushi-Auswahl im Asia37">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=dezember-2026">
+<link rel="stylesheet" href="assets/site.css?v=hinweis-popup">
 </head>
 <body id="oben">
 <a class="skip-link" href="#top">Zum Inhalt</a>
@@ -47,12 +47,16 @@
 <main id="top" tabindex="-1">
   <span id="main" class="legacy-anchor" aria-hidden="true"></span>
 
-  <aside class="restaurant-notice" aria-label="Aktuelle Hinweise">
-    <div class="shell restaurant-notice__inner">
-      <p><strong>Im Dezember 2026 täglich geöffnet</strong><br>Auch an Feiertagen und dienstags haben wir geöffnet.</p>
-      <p><strong>Buffetstart im Januar 2027</strong><br>Bis zum Start bieten wir kein Buffet an.</p>
-    </div>
-  </aside>
+  <dialog class="restaurant-notice" id="restaurant-notice" aria-labelledby="restaurant-notice-title">
+    <h2 id="restaurant-notice-title">Aktuelle Hinweise</h2>
+    <h3>Im Dezember 2026 täglich geöffnet</h3>
+    <p>Auch an Feiertagen und dienstags haben wir geöffnet.</p>
+    <h3>Buffetstart im Januar 2027</h3>
+    <p>Bis zum Start bieten wir kein Buffet an.</p>
+    <form method="dialog">
+      <button class="btn btn--gold" type="submit" autofocus>Schließen</button>
+    </form>
+  </dialog>
 
   <!-- ============================================================ HERO -->
   <section class="hero">
@@ -2742,7 +2746,7 @@
 
 <script src="assets/requests.js?v=whatsapp" defer></script>
 <script src="assets/menu.js" defer></script>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=hinweis-popup" defer></script>
 <script src="assets/consent.js" defer></script>
 </body>
 </html>

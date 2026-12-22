@@ -64,4 +64,23 @@
   /* ----------------------------------------------------------- Jahr im Footer */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  var notice = document.getElementById('restaurant-notice');
+  if (typeof notice?.showModal !== 'function') return;
+
+  var dismissalKey = 'asia37-holiday-notice-2026';
+  try {
+    if (sessionStorage.getItem(dismissalKey)) return;
+  } catch {
+    // The notice still works when browser storage is blocked.
+  }
+
+  notice.addEventListener('close', function () {
+    try {
+      sessionStorage.setItem(dismissalKey, 'dismissed');
+    } catch {
+      // Dismissal still applies to the current page.
+    }
+  });
+  notice.showModal();
 })();
