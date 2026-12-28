@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Sushi-Auswahl im Asia37">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=whatsapp-app">
+  <link rel="stylesheet" href="assets/site.css?v=order-checkout">
 </head>
 <body id="oben">
 <a class="skip-link" href="#top">Zum Inhalt</a>
@@ -2454,9 +2454,14 @@
         <p class="request-error" role="alert"></p>
         <button class="btn btn--gold" type="submit" disabled>Bestellung vorbereiten</button>
         <div class="request-result" hidden>
-          <p class="request-note" data-request-status tabindex="-1">Prüfen Sie Ihre Bestellung und senden Sie sie in WhatsApp ab.</p>
-          <a class="btn btn--gold order-whatsapp-app" id="order-whatsapp-app">WhatsApp-App öffnen</a>
-          <a class="btn btn--ghost" id="order-whatsapp-draft">WhatsApp-Link öffnen</a>
+          <p class="request-note" data-request-status tabindex="-1">Öffnen Sie Ihre Bestellung in einem neuen Tab. Dort können Sie sie über WhatsApp senden.</p>
+          <a class="btn btn--gold" id="order-checkout" target="_blank" rel="noopener">Bestellung in neuem Tab öffnen</a>
+          <details id="order-checkout-fallback" hidden>
+            <summary>Neuer Tab öffnet sich nicht?</summary>
+            <label>Link kopieren und in einem neuen Browser-Tab öffnen
+              <input id="order-checkout-url" type="url" readonly>
+            </label>
+          </details>
           <p class="request-summary" data-request-summary></p>
         </div>
       </form>
@@ -2743,7 +2748,7 @@
 }
 </script>
 
-<script src="assets/requests.js?v=whatsapp-app" defer></script>
+  <script src="assets/requests.js?v=order-checkout" defer></script>
 <script src="assets/menu.js" defer></script>
 <script src="assets/app.js?v=hinweis-popup" defer></script>
 <script src="assets/consent.js" defer></script>

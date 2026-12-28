@@ -979,10 +979,11 @@ html:not(.js) .menu-tools { position: static; }
 .dish__price--on-request { white-space: normal; text-align: right; }
 .request-result { display: grid; gap: 12px; }
 .request-summary { white-space: pre-line; overflow-wrap: anywhere; }
-.order-whatsapp-app { display: none; }
-@media (hover: none) and (pointer: coarse) {
-  .order-whatsapp-app { display: inline-flex; }
-}
+.request-result[hidden], .checkout [hidden] { display: none; }
+.checkout { width: min(100% - 32px, 560px); margin: 56px auto; }
+.checkout .request-summary { margin-block: 20px; }
+#order-checkout-fallback label { display: grid; gap: 8px; margin-top: 8px; }
+#order-checkout-url { width: 100%; min-width: 0; }
 .paylinks a { color: var(--paper-ink); font-size: 12px; font-weight: 600; text-decoration: none; }
 .paylinks a:hover { text-decoration: underline; }
 

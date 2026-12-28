@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Abholbestellung | Asia37</title>
+  <link rel="stylesheet" href="assets/site.css?v=order-checkout">
+</head>
+<body>
+  <main class="checkout">
+    <h1>Ihre Abholbestellung</h1>
+    <section id="checkout-order" hidden>
+      <p>Prüfen Sie Ihre Bestellung und senden Sie die vorbereitete Nachricht in WhatsApp ab.</p>
+      <p id="checkout-summary" class="request-summary"></p>
+      <a class="btn btn--gold" id="checkout-whatsapp">In WhatsApp öffnen</a>
+    </section>
+    <p id="checkout-empty">Hier ist noch keine Bestellung vorhanden.</p>
+    <p><a href="./index.html#karte">Zur Speisekarte</a></p>
+  </main>
+  <script>
+    const order = new URLSearchParams(window.location.hash.slice(1)).get('order');
+    if (order && order.trim()) {
+      const chat = new URL('https://wa.me/491736632737');
+      chat.searchParams.set('text', `Hallo Asia37, ich möchte zur Abholung bestellen.\n\n${order}`);
+      document.getElementById('checkout-summary').textContent = order;
+      document.getElementById('checkout-whatsapp').href = chat.href;
+      document.getElementById('checkout-order').hidden = false;
+      document.getElementById('checkout-empty').hidden = true;
+    }
+  </script>
+</body>
+</html>

@@ -18,9 +18,12 @@
   const cartShortcut = document.getElementById('cart-shortcut');
   const cartShortcutSummary = document.getElementById('cart-shortcut-summary');
   const orderButton = orderForm.querySelector('button[type="submit"]');
-  const orderWhatsApp = document.getElementById('order-whatsapp');
-  const orderWhatsAppDraft = document.getElementById('order-whatsapp-draft');
-  const orderWhatsAppApp = document.getElementById('order-whatsapp-app');
+  const orderCheckout = document.getElementById('order-checkout');
+  const orderCheckoutFallback = document.getElementById('order-checkout-fallback');
+  const orderCheckoutUrl = document.getElementById('order-checkout-url');
+
+  orderCheckoutFallback.hidden = window.self === window.top;
+  orderCheckoutUrl.addEventListener('focus', () => orderCheckoutUrl.select());
   let orderFormVisible = false;
 
   function berlinNow() {
@@ -36,8 +39,9 @@
     form.querySelector('.request-result').hidden = true;
     form.querySelector('[data-request-summary]').textContent = '';
     if (form === orderForm) {
-      orderWhatsAppDraft.removeAttribute('href');
-      orderWhatsAppApp.removeAttribute('href');
+      orderCheckout.removeAttribute('href');
+      orderCheckoutUrl.value = '';
+      orderCheckoutFallback.open = false;
     }
   }
 
@@ -160,12 +164,10 @@
       const draft = summary(form, details);
       form.querySelector('[data-request-summary]').textContent = draft;
       if (form === orderForm) {
-        const chat = new URL(orderWhatsApp.href);
-        chat.searchParams.set('text', `Hallo Asia37, ich möchte zur Abholung bestellen.\n\n${draft}`);
-        orderWhatsAppDraft.href = chat.href;
-        const phone = chat.pathname.slice(1);
-        const message = chat.searchParams.toString().replace(/\+/g, '%20');
-        orderWhatsAppApp.href = `whatsapp://send?phone=${phone}&${message}`;
+        const checkout = new URL('checkout.html', window.location.href);
+        checkout.hash = new URLSearchParams({ order: draft }).toString();
+        orderCheckout.href = checkout.href;
+        orderCheckoutUrl.value = checkout.href;
       }
       result.hidden = false;
       form.querySelector('[data-request-status]').focus();
